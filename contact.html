@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Page</title>
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('image/background/Full Body Length Photo of Young Excited Nice Lady Sitting Finger Pointing Surprised Mockup Offer Online Shopping Hold Stock Image - Image of happy, excited_ 263167521.jpeg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: white;
+      height: 100vh;
+    }
+
+    #navlist {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 10px;
+      text-align: center;
+    }
+
+    #navlist a {
+      text-decoration: none;
+      color: white;
+      margin: 0 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #navlist a:hover {
+      background: #848884;
+    }
+
+    .search {
+      display: inline-block;
+      margin-left: 30px;
+    }
+
+    .search input[type="text"], .search button {
+      padding: 5px;
+      font-size: 16px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: calc(100vh - 80px);
+      padding-top: 90px;
+      margin-left: -700px;
+    }
+
+    .form-box {
+      background-color: #707070;
+      padding: 30px;
+      border-radius: 10px;
+      width: 30%;
+      color: white;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"], input[type="email"], input[type="tel"], select {
+      width: 100%;
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .gender-group {
+      margin-bottom: 15px;
+    }
+
+    .gender-group input {
+      margin-right: 10px;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      background-color: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background-color: darkgreen;
+    }
+  </style>
+
+  <script>
+    // Initialize EmailJS
+    (function () {
+      emailjs.init("MLe0SLgS-pi9hjnzJ"); // ✅ Replace with your actual EmailJS public key
+    })();
+
+    function validateForm(event) {
+      event.preventDefault();
+
+      // Collect form field values
+      const fname = document.getElementById("fname").value.trim();
+      const city = document.getElementById("city").value;
+      const gender = document.querySelector('input[name="gender"]:checked');
+      const phone = document.getElementById("phone").value.trim();
+      const issue = document.getElementById("issue").value;
+      const email = document.getElementById("email").value.trim();
+
+      const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+      if (!fname || !city || !gender || !phone || !issue || !email) {
+        alert("All fields are required.");
+        return false;
+      }
+
+      if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address.");
+        return false;
+      }
+
+      // Prepare parameters for EmailJS template
+      const templateParams = {
+        name: fname,
+        city: city,
+        gender: gender.value,
+        phone: phone,
+        issue: issue,
+        email: email,
+      };
+
+      // Send email using EmailJS
+      emailjs.send("service_n0qu7jo", "template_gt7wofh", templateParams)
+        .then(function (response) {
+          alert("Form submitted successfully. Confirmation email has been sent!");
+          document.getElementById("contact-form").reset();
+        }, function (error) {
+          alert("Failed to send email. Error: " + JSON.stringify(error));
+        });
+
+      return false;
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <div id="navlist">
+    <a href="!DOCTYPE html4.html">Home</a>
+    <a href="sound.html">Your Library</a>
+    <a href="mini.html">Profile</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+    <div class="search">
+      <form action="#">
+        <input type="text" placeholder="Search" name="search">
+        <button type="submit">
+          <i class="fa fa-search"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Contact Form -->
+  <div class="container">
+    <form id="contact-form" class="form-box" onsubmit="validateForm(event)">
+      <div class="form-group">
+        <label for="fname">Your Name:</label>
+        <input type="text" id="fname" placeholder="Enter Your Name" name="fname">
+      </div>
+
+      <div class="form-group">
+        <label for="city">City:</label>
+        <select id="city" name="city">
+          <option value="">Select City</option>
+          <option value="Mumbai">Mumbai</option>
+          <option value="Pune">Pune</option>
+          <option value="Sangli">Sangli</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Delhi">Delhi</option>
+		   <option value="satara">Satara</option>
+		    <option value="karad">Karad</option>
+          <option value="Hyderabad">Hyderabad</option>
+          <!-- Add more as needed -->
+        </select>
+      </div>
+
+      <div class="form-group gender-group">
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="male"> Male
+        <input type="radio" name="gender" value="female"> Female
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" name="phone">
+      </div>
+
+      <div class="form-group">
+        <label for="issue">Help Center:</label>
+        <select id="issue" name="issue">
+          <option value="">Select Issue</option>
+          <option value="not_working">It Not Working Properly</option>
+          <option value="song_issue">Some Songs Are Not Properly Listening</option>
+          <option value="invalid_account">User Account Is Not Valid</option>
+          <option value="password_help">Password Setting Isn’t Helpful</option>
+          <option value="search_bar">Search Bar Is Not Responding To The Singer's</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" placeholder="Enter email" name="email">
+      </div>
+
+      <input type="submit" class="btn-primary" value="Submit">
+    </form>
+  </div>
+</body>
+</html>

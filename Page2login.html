@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Login/Register</title>
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('image/background/blackimg.jpg'); /* ✅ Corrected path */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    overflow-x: hidden;
+  }
+
+  .container {
+    width: 400px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.3);
+  }
+
+  .heading {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #333;
+  }
+
+  .form-box {
+    position: relative;
+    width: 100%;
+  }
+
+  .button-box {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 30px;
+    border: 1px solid #ccc;
+    border-radius: 30px;
+    overflow: hidden;
+  }
+
+  .toggle-btn {
+    flex: 1;
+    padding: 10px 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    z-index: 1;
+  }
+
+  #btn {
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background: #2575fc;
+    border-radius: 30px;
+    transition: 0.5s;
+    z-index: 0;
+    left: 0;
+    top: 0;
+  }
+
+  .input-group {
+    display: none;
+    flex-direction: column;
+    transition: 0.5s;
+  }
+
+  .input-group.active {
+    display: flex;
+  }
+
+  .input-field {
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+  }
+
+  .submit-btn {
+    padding: 10px;
+    background: #1256c9;
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-top: 10px;
+    cursor: pointer;
+  }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="heading">🎵 BEATS BAZAR 🎵</h1>
+    <div class="form-box">
+      <div class="button-box">
+        <div id="btn"></div>
+        <button type="button" class="toggle-btn" onclick="login()">Login</button>
+        <button type="button" class="toggle-btn" onclick="register()">Signup</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="input-group" action="Page3.html">
+        <input type="email" class="input-field" placeholder="Email" required />
+        <input type="password" class="input-field" placeholder="Password" required minlength="4" />
+        <button type="submit" class="submit-btn">Login</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="registerForm" class="input-group">
+        <input type="text" class="input-field" placeholder="Name" required />
+        <input type="email" class="input-field" placeholder="Email" required />
+        <input type="password" class="input-field" placeholder="Password" required />
+        <input type="password" class="input-field" placeholder="Confirm Password" required />
+        <button type="submit" class="submit-btn">Signup</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const btn = document.getElementById("btn");
+
+    function login() {
+      loginForm.classList.add("active");
+      registerForm.classList.remove("active");
+      btn.style.left = "0";
+    }
+
+    function register() {
+      loginForm.classList.remove("active");
+      registerForm.classList.add("active");
+      btn.style.left = "50%";
+    }
+
+    window.onload = login;
+  </script>
+</body>
+</html>

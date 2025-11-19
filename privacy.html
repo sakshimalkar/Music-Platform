@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Privacy Settings - Beat Bazar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('image/background/privacy.jpeg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: white;
+      height: 100vh;
+    }
+
+    #navlist {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 10px;
+      text-align: center;
+    }
+
+    #navlist a {
+      text-decoration: none;
+      color: white;
+      margin: 0 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #navlist a:hover {
+      background: #848884;
+    }
+
+    #navlist .search {
+      display: inline-block;
+      margin-left: 30px;
+    }
+
+    .search input[type="text"] {
+      padding: 5px;
+      font-size: 16px;
+    }
+
+    .search button {
+      padding: 5px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 60px auto;
+      background: rgba(0, 0, 0, 0.60);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #f4f4f4;
+    }
+
+    .tab {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 20px;
+    }
+
+    .tab button {
+      background-color: black;
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 6px;
+    }
+
+    .tab button.active {
+      background-color: #00b894;
+    }
+
+    .tabcontent {
+      display: none;
+    }
+
+    .tabcontent.active {
+      display: block;
+    }
+
+    .privacy-option {
+      margin: 15px 0;
+      font-size: 18px;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    .save-btn {
+      margin-top: 25px;
+      text-align: center;
+    }
+
+    .save-btn button {
+      background-color: #00b894;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .save-btn button:hover {
+      background-color: #019875;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <div id="navlist">
+    <a href="!DOCTYPE html4.html">Home</a>
+    <a href="sound.html">Your Library</a>
+    <a href="mini.html">Profile</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+
+    <div class="search">
+      <form action="#">
+        <input type="text" placeholder="Search" name="search">
+        <button type="submit">
+          <i class="fa fa-search"></i>
+        </button>
+      </form>
+    </div>
+  </div><br><br><br>
+
+  <!-- Privacy Settings -->
+  <div class="container">
+    <h1>Privacy Settings</h1>
+
+    <div class="tab">
+      <button class="tablink active" onclick="openTab(event, 'profile')">Profile</button>
+      <button class="tablink" onclick="openTab(event, 'activity')">Listening History</button>
+      <button class="tablink" onclick="openTab(event, 'playlist')">Playlists</button>
+    </div>
+
+    <div id="profile" class="tabcontent active">
+      <div class="privacy-option">
+        <label><input type="checkbox" checked> Make my profile visible to others</label>
+      </div>
+      <div class="privacy-option">
+        <label><input type="checkbox"> Allow others to follow me</label>
+      </div>
+    </div>
+
+    <div id="activity" class="tabcontent">
+      <div class="privacy-option">
+        <label><input type="checkbox" checked> Share my listening activity with friends</label>
+      </div>
+      <div class="privacy-option">
+        <label><input type="checkbox"> Include recently played songs in public feed</label>
+      </div>
+    </div>
+
+    <div id="playlist" class="tabcontent">
+      <div class="privacy-option">
+        <label><input type="checkbox"> Make my playlists public</label>
+      </div>
+      <div class="privacy-option">
+        <label><input type="checkbox" checked> Allow others to like or comment on playlists</label>
+      </div>
+    </div>
+
+    <div class="save-btn">
+      <button onclick="goToSettings()">Save Changes</button>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    function openTab(evt, tabName) {
+      var i, tabcontent, tablinks;
+
+      tabcontent = document.getElementsByClassName("tabcontent");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].classList.remove("active");
+      }
+
+      tablinks = document.getElementsByClassName("tablink");
+      for (i = 0; i < tablinks.length; i++) {
+        tablinks[i].classList.remove("active");
+      }
+
+      document.getElementById(tabName).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    function goToSettings() {
+      // Show alert
+      alert("Your privacy settings have been saved!");
+
+      // Redirect to settings page
+      window.location.href = "setting.html";
+    }
+  </script>
+
+</body>
+</html>

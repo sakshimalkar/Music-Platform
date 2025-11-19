@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- External styles -->
+   
+    <link rel="stylesheet" href="search.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('image/download.jpeg'); /* ✅ Use correct relative path */
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            color: white;
+        }
+
+        #navlist {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            text-align: center;
+			top: 0;
+        }
+
+
+        #navlist a {
+            text-decoration: none;
+            color: white;
+            margin: 0 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+				#navlist a:hover {
+      background: #848884;
+    }
+
+        #navlist .search {
+            display: inline-block;
+            margin-left: 30px;
+        }
+
+        .search input[type="text"] {
+            padding: 5px;
+            font-size: 16px;
+        }
+
+        .search button {
+            padding: 5px 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        h1 {
+            color: #ff5733 ;
+            font-size: 24px;
+			margin-top: 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 50px;
+            color: blue;
+            margin-top: 90px;
+			margin-bottom: 5px;
+			
+			font-family: Brush Script MT, Brush Script Std, cursive	;
+        }
+		.section {
+            text-align: center;
+            font-size: 50px;
+            color: white;
+            margin-top: -10px;
+			margin-bottom: 100px;
+			
+			font-family: Brush Script MT, Brush Script Std, cursive	;
+        }
+
+        table {
+            margin: 20px auto;
+            border-spacing: 50px 40px;
+			
+        }
+
+        td {
+            text-align: center;
+        }
+
+        img {
+            border-radius: 15px;
+            box-shadow: 0 0 10px black;
+			
+        }
+
+        a {
+            color: white;
+            font-size: 18px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <div id="navlist">
+        <a href="!DOCTYPE html4.html">Home</a>
+        <a href="sound.html">Your Library</a>
+        <a href="mini.html">Profile</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+
+        <!-- Search -->
+        <div class="search">
+            <form action="#">
+                <input type="text" placeholder="Search" name="search">
+                <button type="submit">
+                    <i class="fa fa-search"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Title -->
+    <div class="section-title">Tunes And Beats...</div>
+	
+
+    <!-- Singer Grid -->
+    <table>
+        <tr>
+            <td>
+			<a href="arjitlist.html">
+                <img src="image/collage/arijit.jpg" width="430" height="350" alt="Arijit Singh"></a>
+                <h1>Arijit Singh</h1>
+                <a href="arjitlist.html" style="text-decoration:none;">Go to Songs</a>
+            </td>
+            <td>
+			<a href="shreyalist.html">
+                <img src="image/collage/shreya.jpeg" width="430" height="350"  alt="Shreya Ghoshal"></a>
+                <h1>Shreya Ghoshal</h1>
+                <a href="shreyalist.html" style="text-decoration:none;">Go to Songs</a>
+            </td>
+            <td>
+			<a href="darshanlist.html">
+                <img src="image/collage/darshanblur.jpg" width="430" height="350" alt="Darshan Raval"></a>
+                <h1>Darshan Raval</h1>
+                <a href="darshanlist.html" style="text-decoration:none;">Go to Songs</a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+			<a href="nehalist.html">
+                <img src="image/collage/NehaKakkar 💫.jpeg" width="430" height="350"  alt="Neha Kakkar"></a>
+                <h1>Neha Kakkar</h1>
+                <a href="nehalist.html" style="text-decoration:none;">Go to Songs</a>
+            </td>
+            <td>
+			<a href="alanwalkarlist.html">
+                <img src="image/collage/alan walkeri.jpg" width="430" height="350"  alt="Alan Walker"></a>
+                <h1>Alan Walker</h1>
+                <a href="alanwalkarlist.html" style="text-decoration:none;">Go to Songs</a>
+            </td>
+            <td>
+			<a href="taylor.html">
+                <img src="image/collage/taylor.jpg" width="430" height="350" alt="Taylor Swift"></a>
+                <h1>Taylor Swift</h1>
+                <a href="taylor.html" style="text-decoration:none;">Go to Songs</a>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3">
+			<a href="justinlist.html">
+                <img src="image/collage/justin.jpg" width="430" height="350"  alt="Justin Bieber"></a>
+                <h1>Justin Bieber</h1>
+                <a href="justinlist.html" style="text-decoration:none;">Go to Songs</a>
+            </td>
+        </tr>
+    </table>
+
+    <!-- Footer or Bottom Title -->
+    <div class="section">___Tune Station___</div>
+
+</body>
+</html>

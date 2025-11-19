@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Neha Kakkar Playlist</title>
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('image/neha.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: white;
+      min-height: 100vh;
+    }
+
+    #navlist {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 10px;
+      text-align: center;
+    }
+
+    #navlist a {
+      text-decoration: none;
+      color: white;
+      margin: 0 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #navlist a:hover {
+      background: #848884;
+    }
+
+    .search {
+      display: inline-block;
+      margin-left: 30px;
+    }
+
+    .search input[type="text"] {
+      padding: 5px;
+      font-size: 16px;
+    }
+
+    .search button {
+      padding: 5px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .playlist {
+      max-width: 1400px;
+      margin: 50px auto;
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 50px;
+      border-radius: 12px;
+    }
+
+    .song-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 50px;
+    }
+
+    .song {
+      background-color: rgba(0, 0, 0, 0.4);
+      padding: 15px;
+      border-radius: 10px;
+      width: 250px;
+      text-align: center;
+    }
+
+    .song h4 {
+      margin-bottom: 10px;
+      font-style: italic;
+      color: white;
+    }
+
+    audio {
+      width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      .song {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <div id="navlist">
+    <a href="!DOCTYPE html4.html">Home</a>
+    <a href="sound.html">Your Library</a>
+    <a href="mini.html">Profile</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+
+    <div class="search">
+      <form action="#">
+        <input type="text" placeholder="Search" name="search">
+        <button type="submit"><i class="fa fa-search"></i></button>
+      </form>
+    </div>
+  </div>
+  <br>
+  <br>
+  <br>
+  <br>
+
+  <!-- Playlist Section -->
+  <div class="playlist">
+    <div class="song-row">
+      <div class="song">
+        <h4>🎵 Aakh Lad Jayee</h4>
+        <audio controls>
+          <source src="Neha/Aakh Lad Jayee.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <div class="song">
+        <h4>🎵 Dil Ko Karaar Aaya</h4>
+        <audio controls>
+          <source src="Neha/Dil Ko Karaar Aaya.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <div class="song">
+        <h4>🎵 Dilbar</h4>
+        <audio controls>
+          <source src="Neha/Dilbar.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <div class="song">
+        <h4>🎵 Kalla Sohna Nai</h4>
+        <audio controls>
+          <source src="Neha/Kalla Sohna Nai.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <div class="song">
+        <h4>🎵 La La La</h4>
+        <audio controls>
+          <source src="Neha/La La La.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <div class="song">
+        <h4>🎵 Maahi Ve</h4>
+        <audio controls>
+          <source src="Neha/Maahi Ve.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <div class="song">
+        <h4>🎵 Mile Ho Tum </h4>
+        <audio controls>
+          <source src="Neha/Mile Ho Tum.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+
+      <div class="song">
+        <h4>🎵 O Saki Saki</h4>
+        <audio controls>
+          <source src="Neha/O Saki Saki.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+	  
+	  <div class="song">
+        <h4>🎵 Oh Hamsafar</h4>
+        <audio controls>
+          <source src="Neha/Oh Hamsafar.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+	  
+	  <div class="song">
+        <h4>🎵 Phone Mein Teri Photo</h4>
+        <audio controls>
+          <source src="Neha/Phone Mein Teri Photo.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

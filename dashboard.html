@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beats Bazar - Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: white;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(10px);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      height: 100vh;
+    }
+
+    .sidebar h2 {
+      font-size: 22px;
+      margin-bottom: 30px;
+      text-align: center;
+      background: linear-gradient(90deg, #ff416c, #ff4b2b, #6a11cb, #2575fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar a {
+      text-decoration: none;
+      color: #ccc;
+      margin: 12px 0;
+      font-size: 16px;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+      color: #ff80ab;
+      transform: translateX(5px);
+    }
+
+    /* Main Content */
+    .main-content {
+      margin-left: 220px;
+      padding: 20px;
+      flex: 1;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .search-box input {
+      padding: 10px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      width: 250px;
+    }
+
+    /* Music Cards */
+    .music-section {
+      margin-bottom: 40px;
+    }
+
+    .music-section h3 {
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .music-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .music-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 15px;
+      text-align: center;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    .music-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .music-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+
+    /* Now Playing */
+    .now-playing {
+      position: fixed;
+      bottom: 0;
+      left: 220px;
+      right: 0;
+      background: rgba(0, 0, 0, 0.85);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .player-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .now-playing p {
+      margin: 0;
+    }
+
+    audio {
+      width: 300px;
+    }
+
+    /* Playlist */
+    .playlist {
+      margin-top: 10px;
+      max-height: 150px;
+      overflow-y: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 10px;
+    }
+
+    .playlist-item {
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .playlist-item:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .playlist-item.active {
+      color: #ff80ab;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Beats Bazar</h2>
+    <a href="#">🏠 Home</a>
+    <a href="#">🎵 My Playlist</a>
+    <a href="#">🔥 Trending</a>
+    <a href="#">⬆️ Upload</a>
+    <a href="#">⚙️ Settings</a>
+    <a href="#">🚪 Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="search-box">
+        <input type="text" placeholder="Search songs...">
+      </div>
+    </div>
+
+    <!-- Trending Music -->
+    <div class="music-section">
+      <h3>🔥 Trending Now</h3>
+      <div class="music-grid">
+        <div class="music-card" onclick="playSong('song1.mp3', 'Arijit Singh')">
+          <img src="image/arijit.jpg" alt="song">
+          <p>Arijit Singh</p>
+        </div>
+        <div class="music-card" onclick="playSong('song2.mp3', 'Shreya Ghoshal')">
+          <img src="image/Shreya.jpg" alt="song">
+          <p>Shreya Ghoshal</p>
+        </div>
+        <div class="music-card" onclick="playSong('song3.mp3', 'Neha Kakkar')">
+          <img src="image/neha.jpg" alt="song">
+          <p>Neha Kakkar</p>
+        </div>
+        <div class="music-card" onclick="playSong('song4.mp3', 'Alan Walker')">
+          <img src="image/alanwalkar.jpg" alt="song">
+          <p>Alan Walker</p>
+        </div>
+        <div class="music-card" onclick="playSong('song5.mp3', 'Taylor Swift')">
+          <img src="image/taylor swift.jpg" alt="song">
+          <p>Taylor Swift</p>
+        </div>
+        <div class="music-card" onclick="playSong('song6.mp3', 'Justin Bieber')">
+          <img src="image/justin.jpg" alt="song">
+          <p>Justin Bieber</p>
+        </div>
+        <div class="music-card" onclick="playSong('song7.mp3', 'Darshan Raval')">
+          <img src="image/darshan.jpg" alt="song">
+          <p>Darshan Raval</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Now Playing + Playlist -->
+  <div class="now-playing">
+    <div class="player-controls">
+      <p id="nowPlaying">🎶 Select a song to play</p>
+      <audio id="audioPlayer" controls>
+        <source id="audioSource" src="" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+    </div>
+    <div class="playlist" id="playlist">
+      <!-- Songs will appear here -->
+    </div>
+  </div>
+
+  <script>
+    let playlist = [];
+    let currentIndex = -1;
+
+    function playSong(file, title) {
+      // If song not already in playlist, add it
+      const existingIndex = playlist.findIndex(song => song.file === file);
+      if (existingIndex === -1) {
+        playlist.push({ file, title });
+        renderPlaylist();
+        currentIndex = playlist.length - 1;
+      } else {
+        currentIndex = existingIndex;
+      }
+
+      // Play selected song
+      loadAndPlay(currentIndex);
+    }
+
+    function loadAndPlay(index) {
+      const song = playlist[index];
+      if (!song) return;
+      document.getElementById("audioSource").src = song.file;
+      document.getElementById("audioPlayer").load();
+      document.getElementById("audioPlayer").play();
+      document.getElementById("nowPlaying").innerText = "🎶 Now Playing: " + song.title;
+      highlightActive(index);
+    }
+
+    function renderPlaylist() {
+      const playlistDiv = document.getElementById("playlist");
+      playlistDiv.innerHTML = "";
+      playlist.forEach((song, index) => {
+        const div = document.createElement("div");
+        div.classList.add("playlist-item");
+        div.innerText = song.title;
+        div.onclick = () => {
+          currentIndex = index;
+          loadAndPlay(index);
+        };
+        playlistDiv.appendChild(div);
+      });
+    }
+
+    function highlightActive(index) {
+      document.querySelectorAll(".playlist-item").forEach((el, i) => {
+        el.classList.toggle("active", i === index);
+      });
+    }
+  </script>
+</body>
+</html>

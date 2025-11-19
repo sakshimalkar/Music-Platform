@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+     body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('image/background/music.jpeg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: white;
+	  height: 100vh;
+    }
+
+    #navlist {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 10px;
+      text-align: center;
+    }
+
+    #navlist a {
+      text-decoration: none;
+      color: white;
+      margin: 0 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #navlist a:hover {
+      background: #848884;
+    }
+
+    #navlist .search {
+      display: inline-block;
+      margin-left: 30px;
+    }
+
+    .search input[type="text"] {
+      padding: 5px;
+      font-size: 16px;
+    }
+
+    .search button {
+      padding: 5px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+	  color: black;
+    }
+
+    .btn {
+      background-color: #4CAF50;
+      color: white;
+      padding: 12px 16px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color: pink;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #2196F3;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    /* Centered Icon Buttons */
+    .icon-buttons {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .icon-buttons .btn {
+      margin: 5px;
+    }
+
+    .setting-links a {
+      display: block;
+      margin: 10px 0;
+      font-size: 16px;
+      text-decoration: none;
+      color: #333;
+    }
+
+    .setting-links a:hover {
+      text-decoration: underline;
+    }
+
+    .pass-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <div id="navlist">
+    <a href="!DOCTYPE html4.html">Home</a>
+    <a href="sound.html">Your Library</a>
+    <a href="mini.html">Profile</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+
+    <div class="search">
+      <form action="#">
+        <input type="text" placeholder="Search" name="search">
+        <button><i class="fa fa-search"></i></button>
+      </form>
+    </div>
+  </div>
+<br><br><br><br>
+  <!-- Settings Content -->
+  <div class="container">
+    <h2>Account Settings</h2>
+
+    <p><strong>Private Account</strong></p>
+    <label class="switch">
+      <input type="checkbox" checked>
+      <span class="slider"></span>
+    </label>
+
+    <br><br>
+
+    <button class="btn"><i class="fa fa-plus"></i> Add Account</button>
+
+    <div class="setting-links">
+      <a href="setting.html">👤 Sakshi Malkar</a>
+      <a href="setting.html">🔏 Account Privacy</a>
+      <a href="setting.html">📱 Login Activity</a>
+      <a href="setting.html">⚙️ Notification Settings</a>
+    </div>
+
+    <div class="pass-link">
+      <a href="#">Forgot password?</a>
+    </div>
+
+    <!-- Icon Buttons -->
+    <div class="icon-buttons">
+      <button class="btn"><i class="fa fa-home"></i> Home</button>
+      <button class="btn"><i class="fa fa-bars"></i> Library</button>
+      <button class="btn"><i class="fa fa-user"></i> Profile</button>
+      <button class="btn"><i class="fa fa-close"></i> Close</button>
+      <button class="btn"><i class="fa fa-folder"></i> Folder</button>
+    </div>
+  </div>
+
+</body>
+</html>

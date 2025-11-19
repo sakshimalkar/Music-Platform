@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- External styles -->
+   
+    <link rel="stylesheet" href="search.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-image: url('image/background/backimage21.avif'); /* ✅ Use correct relative path */
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            color: white;
+        }
+
+        #navlist {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            text-align: center;
+			top: 0;
+        }
+
+
+        #navlist a {
+            text-decoration: none;
+            color: white;
+            margin: 0 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+				#navlist a:hover {
+      background: #848884;
+    }
+
+        #navlist .search {
+            display: inline-block;
+            margin-left: 30px;
+        }
+
+        .search input[type="text"] {
+            padding: 5px;
+            font-size: 16px;
+        }
+
+        .search button {
+            padding: 5px 10px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #7CFC00;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 500vh;
+            margin: 0;
+        }
+        .container {
+            width: 100%;
+            max-width: 700px;
+			height: 500px;
+            background-color: grey;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+			 margin-top: 100px;
+            box-sizing: border-box;
+            position: relative;
+			right: -400px; 
+        }
+        .container h1 {
+            font-size: 30px;
+            margin-bottom: 50px;
+        }
+        .container p {
+            color: black;
+            font-size: 20px;
+            margin: 0;
+            margin-bottom: 20px;
+        }
+        .container label {
+            font-size: 18px;
+            color: black;
+            margin-bottom: 5px;
+            display: block;
+			font-weight: bold;
+        }
+        .container input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .container input[readonly] {
+            background-color: #f1f3f4;
+            color: #555;
+        }
+        .verify-text {
+            color: #0073b1;
+            font-size: 12px;
+            margin-top: -10px;
+            margin-bottom: 15px;
+        }
+        .update-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #0073b1;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+		
+		
+		
+		
+		
+        </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div id="navlist">
+        <a href="!DOCTYPE html4.html">Home</a>
+        <a href="sound.html">Your Library</a>
+        <a href="mini.html">Profile</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contact.html">Contact Us</a>
+
+        <!-- Search -->
+        <div class="search">
+            <form action="#">
+                <input type="text" placeholder="Search" name="search">
+                <button type="submit">
+                    <i class="fa fa-search"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+       
+<body bgcolor="#E6E6FA">
+    
+
+        <div class="tab-content-container">
+
+</div>
+<div class="container">
+
+        <form onsubmit="return validatePasswords()" id="edit-profile-form">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Enter Your Name">
+
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone" placeholder="+91">
+        <div class="verify-text">Mobile number not verified</div>
+
+        <button type="submit" class="update-btn">UPDATE</button>
+    </form>
+
+    <script>
+	 document.addEventListener("DOMContentLoaded", function () {
+        const menuToggle = document.querySelector(".menu-toggle");
+        const closeButton = document.querySelector(".close-btn");
+        const sidebar = document.querySelector(".sidebar");
+
+        // Function to toggle sidebar visibility
+        function toggleSidebar() {
+            sidebar.classList.toggle("active");
+        }
+
+        // Open sidebar when clicking menu icon
+        menuToggle.addEventListener("click", toggleSidebar);
+
+        // Close sidebar when clicking the close button (×)
+        closeButton.addEventListener("click", toggleSidebar);
+    });
+	
+	
+	
+	
+         document.addEventListener("DOMContentLoaded", function () {
+            // Pre-fill the input with the stored username if it exists
+            let storedName = localStorage.getItem("username");
+            if (storedName) {
+                document.getElementById("name").value = storedName;
+            }
+
+            // Handle form submission
+            document.getElementById("edit-profile-form").addEventListener("submit", function (event) {
+                event.preventDefault(); // Prevent form submission to refresh the page
+
+                let newName = document.getElementById("name").value;
+                localStorage.setItem("username", newName); // Save the new name in localStorage
+
+                alert("Profile updated successfully!");
+                window.location.href = "mini.html"; // Redirect back to profile page
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+

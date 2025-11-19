@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- External Styles -->
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('image/background/Premium Photo _ Front view hand pointing.jpeg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: white;
+    }
+
+    #navlist {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 10px;
+      text-align: center;
+    }
+
+    #navlist a {
+      text-decoration: none;
+      color: white;
+      margin: 0 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #navlist a:hover {
+      background: #848884;
+    }
+
+    #navlist .search {
+      display: inline-block;
+      margin-left: 30px;
+    }
+
+    .search input[type="text"] {
+      padding: 5px;
+      font-size: 16px;
+    }
+
+    .search button {
+      padding: 5px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 50px 20px;
+      min-height: 100vh;
+	  
+    }
+
+    .profile-container {
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 50px 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      width: 100%;
+	  height: 450px;
+      max-width: 400px;
+      color: #333;
+	   margin-top: -40px;  /* Move upward */
+      margin-left: 600px;
+    }
+
+    .avatar img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #ccc;
+    }
+
+    #upload-btn {
+      margin-top: 10px;
+      background-color: grey;
+      border: none;
+      padding: 8px 20px;
+      font-size: 14px;
+      color: black;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+
+    .bio {
+      margin: 15px 0;
+      font-size: 18px;
+      font-weight: bold;
+      color: #444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .edit-btn {
+      background-color: transparent;
+      border: none;
+      color: #333;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .edit-btn:hover {
+      color: #000;
+    }
+
+   
+
+    .buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      color: black;
+      background: linear-gradient(to left, #C9FFBF, #FFAFBD);
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <div id="navlist">
+    <a href="!DOCTYPE html4.html">Home</a>
+    <a href="sound.html">Your Library</a>
+    <a href="mini.html">Profile</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+
+    <div class="search">
+      <form action="#">
+        <input type="text" placeholder="Search" name="search">
+        <button type="submit">
+          <i class="fa fa-search"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Profile Section -->
+  <div class="main">
+    <div class="profile-container">
+      <div class="avatar">
+        <label for="upload-image">
+          <img id="profile-pic" src="profile.png" alt="Profile Picture">
+        </label>
+        <input type="file" id="upload-image" accept="image/*" style="display: none;">
+      </div>
+
+      <button id="upload-btn">📤 Upload Image</button>
+
+      <div class="bio">
+        <span id="username-display">Username</span>
+        <button class="edit-btn" onclick="editUsername()" title="Edit Username">✏️</button>
+      </div>
+
+    
+
+      <div class="buttons">
+        <a href="setting.html" class="btn"><i class="fa fa-cog"></i> Settings</a>
+        <a href="rating.html" class="btn"><i class="fa fa-star"></i> Rating Us</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Load saved data
+    document.addEventListener("DOMContentLoaded", function () {
+      const storedUsername = localStorage.getItem("username");
+      const storedImage = localStorage.getItem("profileImage");
+
+      if (storedUsername) {
+        document.getElementById("username-display").textContent = storedUsername;
+      }
+
+      if (storedImage) {
+        document.getElementById("profile-pic").src = storedImage;
+      }
+    });
+
+    // Upload image
+    document.getElementById("upload-image").addEventListener("change", function(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onloadend = function () {
+          const imageUrl = reader.result;
+          localStorage.setItem("profileImage", imageUrl);
+          document.getElementById("profile-pic").src = imageUrl;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    document.getElementById("upload-btn").addEventListener("click", function () {
+      document.getElementById("upload-image").click();
+    });
+
+    // Edit username
+    function editUsername() {
+      const newUsername = prompt("Enter your name:");
+      if (newUsername && newUsername.trim() !== "") {
+        document.getElementById("username-display").textContent = newUsername;
+        localStorage.setItem("username", newUsername);
+      }
+    }
+
+    // Optional logout function
+    function logout() {
+      localStorage.removeItem("username");
+      localStorage.removeItem("profileImage");
+      window.location.href = '/login';
+    }
+  </script>
+</body>
+</html>

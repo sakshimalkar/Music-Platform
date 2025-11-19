@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Settings</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('image/background/oneside&.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      color: white;
+      height: 100vh;
+    }
+
+    #navlist {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 10px;
+      text-align: center;
+    }
+
+    #navlist a {
+      text-decoration: none;
+      color: white;
+      margin: 0 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #navlist a:hover {
+      background: #848884;
+    }
+
+    #navlist .search {
+      display: inline-block;
+      margin-left: 30px;
+    }
+
+    .search input[type="text"] {
+      padding: 5px;
+      font-size: 16px;
+    }
+
+    .search button {
+      padding: 5px 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 50px auto;
+      background: 	#D0D0D0;
+      padding: 20px;
+      border-radius: 20px;
+	  border: 1px solid grey;
+      box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: black;
+	  font-family: Arial sans-serif;
+    }
+
+    p, .setting-links a {
+      color: black;
+    }
+
+    .btn {
+      background-color: green;
+      color: white;
+      padding: 5px 30px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      margin: 8px 0;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background-color:#16871a;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 60px;
+      height: 34px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: 0.4s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: 0.4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #2196F3;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .icon-buttons {
+      text-align: center;
+      margin-top: 30px;
+	  
+    }
+
+    .icon-buttons .btn {
+      margin: 5px;
+    }
+
+    .setting-links a {
+      display: block;
+      margin: 10px 0;
+      font-size: 16px;
+      text-decoration: none;
+    }
+
+
+    .pass-link {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    /* Logout Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: rgba(0, 0, 0, 0.4);
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0s, opacity 0.3s ease;
+    }
+
+    .modal-content {
+      width: 400px;
+      background-color: #F0F8FF;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-content h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .modal-content p {
+      color: #006400;
+      font-size: 18px;
+    }
+
+    .modal-content button {
+      padding: 10px 30px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 15px 10px;
+    }
+
+    .cancel-btn {
+      background-color: #E6E6FA;
+    }
+
+    .logout-btn {
+      background-color: #FFC0CB;
+      color: white;
+    }
+
+    .modal.show {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    h4 {
+      color: purple;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <div id="navlist">
+    <a href="index.html">Home</a>
+    <a href="sound.html">Your Library</a>
+    <a href="mini.html">Profile</a>
+    <a href="aboutus.html">About Us</a>
+    <a href="contact.html">Contact Us</a>
+
+    <div class="search">
+      <form action="#">
+        <input type="text" placeholder="Search" name="search">
+        <button><i class="fa fa-search"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <br><br><br><br><br>
+
+  <!-- Settings Content -->
+  <div class="container">
+    <h1>Account Settings</h1>
+
+    <div class="toggle-row">
+      <p><strong>Private Account</strong></p>
+      <label class="switch">
+        <input type="checkbox" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+   
+    <div class="setting-links">
+      <a href="privacy.html">🔏 Account Privacy</a>
+	  <a href="forget1.html">👤 Forget Password</a>
+      
+      <div class="tab">
+        <span class="tab-icon">🚫</span>
+        <span class="tab-text">
+          <h4 onclick="showModal()">Logout</h4>
+        </span>
+      </div>
+
+     
+
+   
+
+    <div class="icon-buttons">
+      
+      <button class="btn"> <a href="mini.html">Close</a></button>
+      
+    </div>
+  </div>
+
+  <!-- Logout Modal -->
+  <div class="modal" id="logoutModal">
+    <div class="modal-content">
+      <h1>Logout</h1>
+      <p>Are you sure you want to logout?</p>
+      <button class="cancel-btn" onclick="hideModal()">Cancel</button>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <script>
+    function showModal() {
+      document.getElementById("logoutModal").classList.add("show");
+    }
+
+    function hideModal() {
+      document.getElementById("logoutModal").classList.remove("show");
+    }
+
+    function logout() {
+      // Clear user session info if stored
+      localStorage.removeItem("username");
+      localStorage.removeItem("profileImage");
+
+      // Redirect to login or home page
+      window.location.href = "panda.html";
+    }
+  </script>
+
+</body>
+</html>
