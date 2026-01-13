@@ -8,7 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
   <script>
     (function () {
-      emailjs.init("MLe0SLgS-pi9hjnzJ"); // Your public key
+      emailjs.init("xPA3JdfPSN2_tJBXO"); // Your public key
     })();
   </script>
   <style>
@@ -130,7 +130,7 @@
         otp: generatedOTP,
       };
 
-      emailjs.send("service_n0qu7jo", "template_gixr1f8", templateParams, "MLe0SLgS-pi9hjnzJ") // <-- Added Public Key
+      emailjs.send("service_n0qu7jo", "template_gixr1f8", templateParams, "xPA3JdfPSN2_tJBXO") // <-- Added Public Key
         .then(() => {
           alert("OTP sent to your email.");
           showStep(2);
@@ -158,7 +158,7 @@
       if (newPass !== confirmPass) return alert("Passwords do not match.");
 
       alert("Password reset successfully!");
-      window.location.href = "loghtml.html";
+      window.location.href = "setting.html";
     }
 
     function showStep(step) {

@@ -19,6 +19,7 @@
       color: white;
       display: flex;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     /* Sidebar */
@@ -49,6 +50,7 @@
       font-size: 16px;
       display: block;
       transition: 0.3s;
+      cursor: pointer;
     }
 
     .sidebar a:hover {
@@ -164,9 +166,76 @@
       color: #ff80ab;
       font-weight: bold;
     }
+
+    /* Logout Overlay */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .overlay-box {
+      background: #1c1c1c;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .overlay-box h3 {
+      margin-bottom: 20px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 45%;
+    }
+
+    .cancel-btn {
+      background: gray;
+    }
+
+    .logout-btn {
+      background: #ff4b2b;
+    }
+
+    .btn:hover {
+      opacity: 0.8;
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- Logout Overlay -->
+  <div class="overlay" id="logoutOverlay">
+    <div class="overlay-box">
+      <h3>Are you sure you want to logout?</h3>
+      <div class="btn-group">
+        <button class="btn cancel-btn" onclick="closeOverlay()">Cancel</button>
+        <button class="btn logout-btn" onclick="confirmLogout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Sidebar -->
   <div class="sidebar">
     <h2>Beats Bazar</h2>
@@ -175,19 +244,17 @@
     <a href="#">🔥 Trending</a>
     <a href="#">⬆️ Upload</a>
     <a href="#">⚙️ Settings</a>
-    <a href="#">🚪 Logout</a>
+    <a onclick="openOverlay()">🚪 Logout</a>
   </div>
 
   <!-- Main Content -->
   <div class="main-content">
-    <!-- Topbar -->
     <div class="topbar">
       <div class="search-box">
         <input type="text" placeholder="Search songs...">
       </div>
     </div>
 
-    <!-- Trending Music -->
     <div class="music-section">
       <h3>🔥 Trending Now</h3>
       <div class="music-grid">
@@ -232,9 +299,7 @@
         Your browser does not support the audio element.
       </audio>
     </div>
-    <div class="playlist" id="playlist">
-      <!-- Songs will appear here -->
-    </div>
+    <div class="playlist" id="playlist"></div>
   </div>
 
   <script>
@@ -242,7 +307,6 @@
     let currentIndex = -1;
 
     function playSong(file, title) {
-      // If song not already in playlist, add it
       const existingIndex = playlist.findIndex(song => song.file === file);
       if (existingIndex === -1) {
         playlist.push({ file, title });
@@ -251,8 +315,6 @@
       } else {
         currentIndex = existingIndex;
       }
-
-      // Play selected song
       loadAndPlay(currentIndex);
     }
 
@@ -286,6 +348,20 @@
         el.classList.toggle("active", i === index);
       });
     }
+
+    /* Overlay Functions */
+    function openOverlay() {
+      document.getElementById("logoutOverlay").style.display = "flex";
+    }
+
+    function closeOverlay() {
+      document.getElementById("logoutOverlay").style.display = "none";
+    }
+
+    function confirmLogout() {
+      window.location.href = "button.html"; // Change this to your login page
+    }
   </script>
+
 </body>
 </html>
